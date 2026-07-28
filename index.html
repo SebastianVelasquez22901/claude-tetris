@@ -40,6 +40,13 @@
             <li><kbd>P</kbd> pausa</li>
           </ul>
         </div>
+
+        <div class="panel-section highscores">
+          <span class="label">TOP SCORES</span>
+          <ol id="highscore-list" class="highscore-list"></ol>
+          <p id="highscore-best" class="highscore-best"></p>
+          <button id="reset-scores-btn" class="reset-scores-btn">Resetear records</button>
+        </div>
       </aside>
     </div>
 
@@ -47,6 +54,11 @@
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
+        <div id="highscore-entry" class="highscore-entry hidden">
+          <p class="highscore-entry-label">¡Nuevo récord! Ingresa tu nombre:</p>
+          <input id="highscore-name" type="text" maxlength="12" placeholder="Jugador" autocomplete="off" />
+          <button id="highscore-submit-btn">Guardar</button>
+        </div>
         <button id="restart-btn">Reiniciar</button>
       </div>
     </div>
