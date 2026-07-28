@@ -39,8 +39,42 @@ const overlay = document.getElementById('overlay');
 const overlayTitle = document.getElementById('overlay-title');
 const overlayScore = document.getElementById('overlay-score');
 const restartBtn = document.getElementById('restart-btn');
+const themeSelect = document.getElementById('theme-select');
+
+const THEME_KEY = 'tetris-theme';
+let currentTheme = 'retro';
 
 let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId;
+
+function lightenColor(hex, amount) {
+  const num = parseInt(hex.slice(1), 16);
+  let r = (num >> 16) & 0xff;
+  let g = (num >> 8) & 0xff;
+  let b = num & 0xff;
+  r = Math.round(r + (255 - r) * amount);
+  g = Math.round(g + (255 - g) * amount);
+  b = Math.round(b + (255 - b) * amount);
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+function applyTheme(theme) {
+  currentTheme = theme;
+  document.body.dataset.theme = theme;
+  themeSelect.value = theme;
+}
+
+function setTheme(theme) {
+  applyTheme(theme);
+  localStorage.setItem(THEME_KEY, theme);
+  if (board) {
+    draw();
+    drawNext();
+  }
+}
+
+themeSelect.addEventListener('change', () => {
+  setTheme(themeSelect.value);
+});
 
 function createBoard() {
   return Array.from({ length: ROWS }, () => new Array(COLS).fill(0));
@@ -160,11 +194,62 @@ function drawBlock(context, x, y, colorIndex, size, alpha) {
   if (!colorIndex) return;
   const color = COLORS[colorIndex];
   context.globalAlpha = alpha ?? 1;
-  context.fillStyle = color;
-  context.fillRect(x * size + 1, y * size + 1, size - 2, size - 2);
-  // highlight
-  context.fillStyle = 'rgba(255,255,255,0.12)';
-  context.fillRect(x * size + 1, y * size + 1, size - 2, 4);
+
+  const px = x * size + 1;
+  const py = y * size + 1;
+  const w = size - 2;
+  const h = size - 2;
+
+  if (currentTheme === 'neon') {
+    context.shadowColor = color;
+    context.shadowBlur = 14;
+    context.fillStyle = color;
+    context.fillRect(px, py, w, h);
+    context.shadowBlur = 0;
+    context.shadowColor = 'transparent';
+    context.fillStyle = 'rgba(255,255,255,0.18)';
+    context.fillRect(px, py, w, 4);
+  } else if (currentTheme === 'pastel') {
+    const soft = lightenColor(color, 0.45);
+    const radius = Math.max(2, size * 0.18);
+    context.beginPath();
+    if (context.roundRect) {
+      context.roundRect(px, py, w, h, radius);
+    } else {
+      context.rect(px, py, w, h);
+    }
+    context.fillStyle = soft;
+    context.fill();
+    context.beginPath();
+    if (context.roundRect) {
+      context.roundRect(px, py, w, h * 0.35, radius);
+    } else {
+      context.rect(px, py, w, h * 0.35);
+    }
+    context.fillStyle = 'rgba(255,255,255,0.35)';
+    context.fill();
+  } else if (currentTheme === 'pixel') {
+    context.fillStyle = color;
+    context.fillRect(px, py, w, h);
+    context.fillStyle = 'rgba(255,255,255,0.12)';
+    context.fillRect(px, py, w, 4);
+    const half = w / 2;
+    const halfH = h / 2;
+    context.fillStyle = lightenColor(color, 0.18);
+    context.fillRect(px, py, half, halfH);
+    context.fillRect(px + half, py + halfH, w - half, h - halfH);
+    context.fillStyle = 'rgba(0,0,0,0.15)';
+    context.fillRect(px + half, py, w - half, halfH);
+    context.fillRect(px, py + halfH, half, h - halfH);
+  } else {
+    // retro (default)
+    context.fillStyle = color;
+    context.fillRect(px, py, w, h);
+    // highlight
+    context.fillStyle = 'rgba(255,255,255,0.12)';
+    context.fillRect(px, py, w, 4);
+  }
+
   context.globalAlpha = 1;
 }
 
@@ -301,4 +386,5 @@ document.addEventListener('keydown', e => {
 
 restartBtn.addEventListener('click', init);
 
+applyTheme(localStorage.getItem(THEME_KEY) || 'retro');
 init();
