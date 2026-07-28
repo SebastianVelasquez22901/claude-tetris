@@ -150,3 +150,130 @@ kbd {
 #restart-btn:hover {
   background: #9bbdff;
 }
+
+/* ---- Top scores ---- */
+.highscore-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.highscore-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  color: #aaa;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.highscore-list li .hs-rank {
+  color: #555570;
+  min-width: 14px;
+}
+
+.highscore-list li .hs-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #ccc;
+}
+
+.highscore-list li .hs-score {
+  color: #7aa2f7;
+  font-weight: 700;
+}
+
+.highscore-list li.highscore-new {
+  background: rgba(122, 162, 247, 0.18);
+  border-radius: 4px;
+  padding: 2px 4px;
+  color: #fff;
+  animation: highscore-pulse 1.2s ease-in-out 2;
+}
+
+@keyframes highscore-pulse {
+  0%, 100% { background: rgba(122, 162, 247, 0.18); }
+  50% { background: rgba(122, 162, 247, 0.4); }
+}
+
+.highscore-empty {
+  font-size: 11px;
+  color: #555570;
+  font-style: italic;
+}
+
+.highscore-best {
+  font-size: 11px;
+  color: #888;
+}
+
+.reset-scores-btn {
+  background: transparent;
+  color: #888;
+  border: 1px solid #3a3a5a;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 11px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.reset-scores-btn:hover {
+  background: #22223a;
+  color: #e57373;
+}
+
+/* ---- Name entry (game over) ---- */
+.highscore-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.highscore-entry.hidden {
+  display: none;
+}
+
+.highscore-entry-label {
+  font-size: 12px;
+  color: #7aa2f7;
+}
+
+#highscore-name {
+  background: #1a1a25;
+  border: 1px solid #3a3a5a;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 14px;
+  color: #e0e0e0;
+  text-align: center;
+  width: 180px;
+}
+
+#highscore-name:focus {
+  outline: none;
+  border-color: #7aa2f7;
+}
+
+#highscore-submit-btn {
+  background: #7aa2f7;
+  color: #0f0f17;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.15s;
+}
+
+#highscore-submit-btn:hover {
+  background: #9bbdff;
+}
